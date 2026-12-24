@@ -495,12 +495,12 @@ def update_room_array(
             ):  # no tiles left for level k - need to try something else at k-1
                 k -= 1  # backtracking
 
-        if n_iter_btd == 100:  # btd got stuck in a back and forth loop
+        if 0 <= k < bt_depth_true:  # iteration limit reached without a result
             logger.warning(msg="Backtracking stuck in loop! Random generation.")
             array[x + ti, y + tj] = generate_new_tile(
                 proba_dist={}, all_symbols=all_symbols
             )
-        if k == -1:  # no matter the tile used in base lvl it fails => random gen
+        elif k == -1:  # no matter the tile used in base lvl it fails => random gen
             logger.warning(msg="Backtracking failed! Random generation.")
             array[x + ti, y + tj] = generate_new_tile(
                 proba_dist={}, all_symbols=all_symbols
